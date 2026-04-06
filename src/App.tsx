@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, MouseEvent, useState, FormEvent } from 'react';
+import { useEffect, MouseEvent, useState, FormEvent, useMemo } from 'react';
 import { renderToString } from 'react-dom/server';
 import { Building2, Briefcase, Watch, Pill, Smartphone, Microscope, Stethoscope, ClipboardList, Eye, Target, Puzzle } from 'lucide-react';
 
@@ -203,79 +203,7 @@ export default function App() {
     };
   }, []);
 
-  return (
-    <div className="app-container">
-      {/* ── MODALS ── */}
-      {showDemoModal && (
-        <div className="modal-overlay" onClick={() => setShowDemoModal(false)}>
-          <div className="modal-content demo-modal" onClick={e => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setShowDemoModal(false)}>×</button>
-            {!formSubmitted ? (
-              <div className="demo-form-wrap">
-                <div className="section-label">Request a Demo</div>
-                <h2>Let's build your <em>health strategy.</em></h2>
-                <p>Fill in your details and our insurance solutions team will reach out within 24 hours.</p>
-                <form className="demo-form" onSubmit={handleDemoSubmit}>
-                  <div className="form-group">
-                    <label>Full Name</label>
-                    <input type="text" placeholder="John Doe" required />
-                  </div>
-                  <div className="form-group">
-                    <label>Work Email</label>
-                    <input type="email" placeholder="john@insurance-co.com" required />
-                  </div>
-                  <div className="form-group">
-                    <label>Company Name</label>
-                    <input type="text" placeholder="Global Insurance Ltd" required />
-                  </div>
-                  <div className="form-group">
-                    <label>Primary Interest</label>
-                    <select required>
-                      <option value="">Select an option</option>
-                      <option value="phm">Population Health Management</option>
-                      <option value="chronic">Chronic Patient Care</option>
-                      <option value="wellness">Corporate Wellness</option>
-                      <option value="mms">Managed Medical Services</option>
-                    </select>
-                  </div>
-                  <button type="submit" className="btn-primary w-full"><span>Submit Request</span></button>
-                </form>
-              </div>
-            ) : (
-              <div className="success-state">
-                <div className="success-icon">✓</div>
-                <h2>Request Received!</h2>
-                <p>Thank you. Our team will be in touch shortly to schedule your personalized demo.</p>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {showVideoModal && (
-        <div className="modal-overlay" onClick={() => setShowVideoModal(false)}>
-          <div className="modal-content video-modal" onClick={e => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setShowVideoModal(false)}>×</button>
-            <div className="video-container">
-              <iframe 
-                width="100%" 
-                height="100%" 
-                src="https://www.youtube.com/embed/z9_YvXF_XmY?autoplay=1" 
-                title="GOQii healthEngage Platform Overview" 
-                frameBorder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowFullScreen
-              ></iframe>
-            </div>
-            <div className="video-info">
-              <h3>Platform Overview: Data to Outcomes</h3>
-              <p>See how GOQii healthEngage connects your ecosystem and drives claim savings.</p>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div dangerouslySetInnerHTML={{ __html: `
+  const htmlContent = useMemo(() => `
 <div id="progress-bar"></div>
 
 <!-- ═══════════════════ NAV ═══════════════════ -->
@@ -356,6 +284,45 @@ export default function App() {
     <div class="trust-item">🔗 Connects to Your Existing Systems</div><div class="trust-sep">·</div>
     <div class="trust-item">🏥 Trusted Across Insurance &amp; Healthcare</div><div class="trust-sep">·</div>
     <div class="trust-item">🎯 40% Avg Claim Reduction</div><div class="trust-sep">·</div>
+  </div>
+</div>
+
+<!-- ═══════════════════ TRUST / PARTNERS ═══════════════════ -->
+<div class="trust-section" id="trust">
+  <div class="section-wrap" style="padding-top: 5rem; padding-bottom: 5rem;">
+    <div class="trust-header r">
+      <div class="section-label" style="margin: 0 auto 1rem;">TRUSTED BY LEADING INSURERS</div>
+      <h2 style="text-align: center;">Powering Health Outcomes for Top Insurance Providers</h2>
+      <p class="section-sub" style="text-align: center; margin: 0 auto 3rem;">Across health insurance · life insurance · corporate group plans · government programs</p>
+    </div>
+    
+    <div class="trust-logos r rd1">
+      <img src="https://appcdn.goqii.com/user/storeimg/61720_1775469580.jpg" alt="Max Bupa" class="t-logo" referrerPolicy="no-referrer" />
+      <img src="https://appcdn.goqii.com/user/storeimg/37911_1775469688.webp" alt="Aditya Birla" class="t-logo" referrerPolicy="no-referrer" />
+      <img src="https://appcdn.goqii.com/user/storeimg/35258_1775469722.webp" alt="Swiss Re" class="t-logo" referrerPolicy="no-referrer" />
+      <img src="https://appcdn.goqii.com/user/storeimg/84115_1775469728.webp" alt="Kotak Life" class="t-logo" referrerPolicy="no-referrer" />
+      <img src="https://appcdn.goqii.com/user/storeimg/60481_1775471495.webp" alt="Partner 5" class="t-logo" referrerPolicy="no-referrer" />
+      <img src="https://appcdn.goqii.com/user/storeimg/9418_1775471545.svg" alt="Partner 6" class="t-logo" referrerPolicy="no-referrer" />
+    </div>
+
+    <div class="trust-metrics r rd2">
+      <div class="t-metric">
+        <div class="tm-val">5M+</div>
+        <div class="tm-label">Lives Covered</div>
+      </div>
+      <div class="t-metric">
+        <div class="tm-val">300+</div>
+        <div class="tm-label">Enterprise Partners</div>
+      </div>
+      <div class="t-metric">
+        <div class="tm-val">30%</div>
+        <div class="tm-label">Reduction in Claims</div>
+      </div>
+      <div class="t-metric">
+        <div class="tm-val">85%</div>
+        <div class="tm-label">Engagement Rate</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -932,14 +899,88 @@ export default function App() {
   <div>Population Health · Chronic Care · Corporate Wellness · Medical Services</div>
   <div>© 2025 GOQii Inc. All rights reserved.</div>
 </footer>
-    ` }} onClick={(e) => {
-      const target = e.target as HTMLElement;
-      const item = target.closest('.mp-item');
-      if (item) {
-        toggleModule({ currentTarget: item } as any);
-      }
-    }} />
-    </div>
-  );
+    `, []);
+
+    return (
+      <div className="app-container">
+        {/* ── MODALS ── */}
+        {showDemoModal && (
+          <div className="modal-overlay" onClick={() => setShowDemoModal(false)}>
+            <div className="modal-content demo-modal" onClick={e => e.stopPropagation()}>
+              <button className="modal-close" onClick={() => setShowDemoModal(false)}>×</button>
+              {!formSubmitted ? (
+                <div className="demo-form-wrap">
+                  <div className="section-label">Request a Demo</div>
+                  <h2>Let's build your <em>health strategy.</em></h2>
+                  <p>Fill in your details and our insurance solutions team will reach out within 24 hours.</p>
+                  <form className="demo-form" onSubmit={handleDemoSubmit}>
+                    <div className="form-group">
+                      <label>Full Name</label>
+                      <input type="text" placeholder="John Doe" required />
+                    </div>
+                    <div className="form-group">
+                      <label>Work Email</label>
+                      <input type="email" placeholder="john@insurance-co.com" required />
+                    </div>
+                    <div className="form-group">
+                      <label>Company Name</label>
+                      <input type="text" placeholder="Global Insurance Ltd" required />
+                    </div>
+                    <div className="form-group">
+                      <label>Primary Interest</label>
+                      <select required>
+                        <option value="">Select an option</option>
+                        <option value="phm">Population Health Management</option>
+                        <option value="chronic">Chronic Patient Care</option>
+                        <option value="wellness">Corporate Wellness</option>
+                        <option value="mms">Managed Medical Services</option>
+                      </select>
+                    </div>
+                    <button type="submit" className="btn-primary w-full"><span>Submit Request</span></button>
+                  </form>
+                </div>
+              ) : (
+                <div className="success-state">
+                  <div className="success-icon">✓</div>
+                  <h2>Request Received!</h2>
+                  <p>Thank you. Our team will be in touch shortly to schedule your personalized demo.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {showVideoModal && (
+          <div className="modal-overlay" onClick={() => setShowVideoModal(false)}>
+            <div className="modal-content video-modal" onClick={e => e.stopPropagation()}>
+              <button className="modal-close" onClick={() => setShowVideoModal(false)}>×</button>
+              <div className="video-container">
+                <iframe 
+                  width="100%" 
+                  height="100%" 
+                  src="https://www.youtube.com/embed/z9_YvXF_XmY?autoplay=1" 
+                  title="GOQii healthEngage Platform Overview" 
+                  frameBorder="0" 
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                  allowFullScreen
+                ></iframe>
+              </div>
+              <div className="video-info">
+                <h3>Platform Overview: Data to Outcomes</h3>
+                <p>See how GOQii healthEngage connects your ecosystem and drives claim savings.</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div dangerouslySetInnerHTML={{ __html: htmlContent }} onClick={(e) => {
+          const target = e.target as HTMLElement;
+          const item = target.closest('.mp-item');
+          if (item) {
+            toggleModule({ currentTarget: item } as any);
+          }
+        }} />
+      </div>
+    );
 }
 
