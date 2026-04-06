@@ -209,7 +209,7 @@ export default function App() {
 <!-- ═══════════════════ NAV ═══════════════════ -->
 <nav id="main-nav">
   <div class="logo">
-    <img src="https://appcdn.goqii.com/storeimg/34779_1774000918.png" alt="GOQii healthEngage" class="logo-img" referrerPolicy="no-referrer" />
+    <img src="https://appcdn.goqii.com/user/storeimg/35179_1775472842.png" alt="GOQii healthEngage" class="logo-img" referrerPolicy="no-referrer" />
   </div>
   <ul>
     <li><a href="#platform">Platform</a></li>
@@ -895,7 +895,7 @@ export default function App() {
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo"><img src="https://appcdn.goqii.com/storeimg/28249_1774003156.png" alt="GOQii healthEngage" class="footer-logo-img" referrerPolicy="no-referrer" /></div>
+  <div class="footer-logo"><img src="https://appcdn.goqii.com/user/storeimg/62206_1775473387.png" alt="GOQii healthEngage" class="footer-logo-img" referrerPolicy="no-referrer" /></div>
   <div>Population Health · Chronic Care · Corporate Wellness · Medical Services</div>
   <div>© 2025 GOQii Inc. All rights reserved.</div>
 </footer>
